@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
 P = "../../" if mode == "preview" else ""
 OUT = os.path.join(HERE, "modern", "index.html") if mode == "preview" else os.path.join(ROOT, "index.html")
-V = "7"
+V = "8"
 
 d = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
 head_meta = open(os.path.join(HERE, "head-meta.html"), encoding="utf-8").read()
@@ -177,11 +177,8 @@ filters = '<button class="fbtn" aria-pressed="true" data-filter="all">All</butto
     f'<button class="fbtn" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in CAT_LABEL.items())
 
 page = f'''{head_meta}
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@1,2&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="{P}assets/fonts/boska.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{P}assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{P}modern.css?v={V}">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -333,9 +330,9 @@ page = f'''{head_meta}
 <div class="toast" role="status" aria-live="polite"></div>
 {"".join(modals)}
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="{P}assets/vendor/gsap.min.js" defer></script>
+<script src="{P}assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="{P}assets/vendor/lenis.min.js" defer></script>
 <script src="{P}modern.js?v={V}" defer></script>
 </body>
 </html>

@@ -1,3 +1,11 @@
+/* self-hosted fonts (subset to the characters this site uses) */
+@font-face{ font-family:"Boska"; src:url(assets/fonts/boska.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
+@font-face{ font-family:"Boska"; src:url(assets/fonts/boska-italic.woff2) format("woff2"); font-weight:200 900; font-style:italic; font-display:swap; }
+@font-face{ font-family:"Satoshi"; src:url(assets/fonts/satoshi-400.woff2) format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face{ font-family:"Satoshi"; src:url(assets/fonts/satoshi-500.woff2) format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+@font-face{ font-family:"Satoshi"; src:url(assets/fonts/satoshi-700.woff2) format("woff2"); font-weight:600 700; font-style:normal; font-display:swap; }
+@font-face{ font-family:"Caveat"; src:url(assets/fonts/caveat.woff2) format("woff2"); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face{ font-family:"JetBrains Mono"; src:url(assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight:400 500; font-style:normal; font-display:swap; }
 /* =========================================================
    Sadhanala Nischay Prasad · portfolio
    Paper and ink. A serif with character, a blue pen for notes,
