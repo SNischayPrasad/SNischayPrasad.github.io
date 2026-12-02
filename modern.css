@@ -116,11 +116,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .name-under .under{ width:100%; height:100%; }
 .strike{ margin-top:34px; font-size:clamp(20px,2vw,26px); line-height:1.35; font-weight:500; max-width:30ch; }
 .strike s{ position:relative; text-decoration:none; color:var(--dim); }
-.strike s::after{ content:""; position:absolute; left:-3px; right:-3px; top:52%; height:3px; border-radius:3px; background:var(--blue); transform:scaleX(0) rotate(-4deg); transform-origin:0 50%; transition:transform .45s var(--ease); }
-.strike s + s::after{ transition-delay:.55s; }
-.strike .hand{ display:inline; font-size:1.3em; line-height:1.05; opacity:0; transition:opacity .6s 1.1s; }
-.strike.on s::after, html:not(.js) .strike s::after{ transform:scaleX(1) rotate(-4deg); }
-.strike.on .hand, html:not(.js) .strike .hand{ opacity:1; }
+.strike s::after{ content:""; position:absolute; left:-3px; right:-3px; top:52%; height:3px; border-radius:3px; background:var(--blue); transform:scaleX(1) rotate(-4deg); transform-origin:0 50%; animation:penStrike .45s 1s var(--ease) backwards; }
+.strike s + s::after{ animation-delay:1.55s; }
+.strike .hand{ display:inline; font-size:1.3em; line-height:1.05; animation:inkIn .6s 2s backwards; }
 .lede{ margin-top:20px; max-width:56ch; color:var(--ink-2); font-size:clamp(16px,1.15vw,18px); }
 .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
 .stats{ display:flex; flex-wrap:wrap; gap:10px 34px; margin:40px 0 0; padding-top:22px; border-top:1.5px dashed var(--line-2); max-width:620px; }
@@ -322,7 +320,6 @@ html:not(.js) .tasks-toggle{ display:none; }
 
 /* ---------- reveal states (JS animates them in) ---------- */
 html.js [data-reveal]{ opacity:0; transform:translateY(34px); }
-html.js [data-hero]{ opacity:0; }
 html.js.no-motion [data-reveal], html.js.no-motion [data-hero], html.js.ready-fallback [data-hero], html.js.ready-fallback [data-reveal]{ opacity:1; transform:none; }
 html.js.ready-fallback .strike s::after, html.js.no-motion .strike s::after{ transform:scaleX(1) rotate(-4deg); }
 html.js.ready-fallback .strike .hand, html.js.no-motion .strike .hand{ opacity:1; }
@@ -334,3 +331,19 @@ html.js.ready-fallback .hl, html.js.no-motion .hl{ background-size:100% 58%; }
   *{ transition-duration:.01ms !important; }
 }
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* hero entrance: pure CSS, so the first paint never waits for JavaScript */
+@keyframes rise{ from{ opacity:0; transform:translateY(18px); } }
+@keyframes inkIn{ from{ opacity:0; } }
+@keyframes penStrike{ from{ transform:scaleX(0) rotate(-4deg); } }
+@keyframes drop{ 0%{ transform:translateY(-240px) rotate(-14deg); } 45%{ transform:translateY(0) rotate(0); } 62%{ transform:translateY(-34px) rotate(-3deg); } 78%{ transform:translateY(0) rotate(0); } 88%{ transform:translateY(-10px); } 100%{ transform:translateY(0); } }
+.hero .avail{ animation:rise .7s var(--ease) backwards; }
+.hero .strike{ animation:rise .8s .45s var(--ease) backwards; }
+.hero .lede{ animation:rise .8s .6s var(--ease) backwards; }
+.hero .cta > *{ animation:rise .7s .75s var(--ease) backwards; }
+.hero .cta > :nth-child(2){ animation-delay:.83s; } .hero .cta > :nth-child(3){ animation-delay:.91s; } .hero .cta > :nth-child(4){ animation-delay:.99s; }
+.hero .stats > div{ animation:rise .7s .95s var(--ease) backwards; }
+.hero .stats > div:nth-child(2){ animation-delay:1.03s; } .hero .stats > div:nth-child(3){ animation-delay:1.11s; } .hero .stats > div:nth-child(4){ animation-delay:1.19s; }
+.hero .polaroid{ animation:drop 1.3s .25s backwards; }
+.hero .tape{ animation:inkIn .5s 1.3s backwards; }
+.hero .hero-note{ animation:rise .7s 1.6s var(--ease) backwards; }
+@media (prefers-reduced-motion:reduce){ .hero *, .hero *::after{ animation:none !important; } }

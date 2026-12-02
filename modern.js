@@ -323,18 +323,8 @@
     gsap.registerPlugin(ScrollTrigger);
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); }
 
-    // hero intro
-    gsap.set('[data-hero]', { opacity: 1 });
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tl.from('.avail', { y: 20, opacity: 0, duration: .7 }, 0)
-      .from('.hero-title .ch', { yPercent: 100, opacity: 0, duration: .9, stagger: .02 }, .1)
-      .from('.strike', { y: 24, opacity: 0, duration: .8, onComplete: () => $('.strike').classList.add('on') }, .7)
-      .from('.lede', { y: 24, opacity: 0, duration: .8 }, .85)
-      .from('.cta > *', { y: 20, opacity: 0, duration: .7, stagger: .08 }, 1)
-      .from('.stats > div', { y: 16, opacity: 0, duration: .7, stagger: .08, onStart: () => $$('[data-count]').forEach(countUp) }, 1.1)
-      .from('.polaroid', { y: -260, rotate: -14, opacity: 0, duration: 1.3, ease: 'bounce.out' }, .3)
-      .from('.tape', { scaleX: 0, opacity: 0, duration: .5, ease: 'power2.out' }, 1.4)
-      .from('.hero-note', { opacity: 0, x: -20, duration: .7 }, 1.7);
+    // hero entrance is CSS-only (see modern.css); start the counters alongside it
+    setTimeout(() => $$('[data-count]').forEach(countUp), 950);
 
     // pen marks draw themselves when they come into view
     $$('svg.draw').forEach((svg) => {
