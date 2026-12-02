@@ -11,12 +11,12 @@ ROOT = os.path.dirname(HERE)
 mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
 P = "../../" if mode == "preview" else ""
 OUT = os.path.join(HERE, "modern", "index.html") if mode == "preview" else os.path.join(ROOT, "index.html")
-V = "6"
+V = "7"
 
 d = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
 head_meta = open(os.path.join(HERE, "head-meta.html"), encoding="utf-8").read()
 head_meta = head_meta.replace('href="favicon', f'href="{P}favicon').replace('href="apple-touch', f'href="{P}apple-touch')
-head_meta = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#06060A">', head_meta)
+head_meta = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#F2EDE3">', head_meta)
 
 EXT = 'target="_blank" rel="noopener"'
 ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'

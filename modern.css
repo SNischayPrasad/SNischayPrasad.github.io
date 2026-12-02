@@ -102,7 +102,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .hero-title{ position:relative; margin-top:22px; }
 .name{ display:block; font:700 clamp(52px,7.4vw,112px)/.94 var(--serif); letter-spacing:-.02em; }
 .name .wd{ display:inline-block; white-space:nowrap; }
-.name .wd:nth-child(2){ font-style:italic; font-weight:500; color:var(--blue); }
+.name .wd:nth-child(3){ font-style:italic; font-weight:500; color:var(--blue); }
 .name .ch{ display:inline-block; }
 .name-under{ position:absolute; left:0; bottom:-.32em; width:min(520px,62%); height:22px; }
 .name-under .under{ width:100%; height:100%; }
@@ -325,3 +325,4 @@ html.js.ready-fallback .hl, html.js.no-motion .hl{ background-size:100% 58%; }
   html.js .about-big .w{ opacity:1; }
   *{ transition-duration:.01ms !important; }
 }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

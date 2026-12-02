@@ -142,8 +142,8 @@
   /* ---------------- split text ---------------- */
   $$('[data-split]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map((w) => `<span class="wd" aria-hidden="true">${[...w].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+    const plain = el.textContent.trim();
+    el.innerHTML = `<span class="sr-only">${plain}</span>` + words.map((w) => `<span class="wd" aria-hidden="true">${[...w].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
   });
 
   /* ---------------- typing rotator ---------------- */
