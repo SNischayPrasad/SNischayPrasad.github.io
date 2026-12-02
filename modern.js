@@ -324,7 +324,7 @@
     if (lenis) { lenis.on('scroll', ScrollTrigger.update); }
 
     // hero entrance is CSS-only (see modern.css); start the counters alongside it
-    setTimeout(() => $$('[data-count]').forEach(countUp), 950);
+    setTimeout(() => $$('[data-count]').forEach(countUp), 500);
 
     // pen marks draw themselves when they come into view
     $$('svg.draw').forEach((svg) => {

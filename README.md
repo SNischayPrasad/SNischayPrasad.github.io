@@ -108,7 +108,7 @@ im.crop((0, 0, w, min(int(w * 9 / 16), h))).resize((1600, 900), Image.LANCZOS) \
 
 ## Cache busting
 
-`build.py` links `modern.css?v=N` and `modern.js?v=N` using its `V` constant.
+`build.py` inlines `modern.css` into the page and loads `modern.js?v=N` (cache-busted by its `V` constant) after the first paint.
 Bump `V` when you change either file, or returning visitors keep the cached copy.
 
 ## Deploying

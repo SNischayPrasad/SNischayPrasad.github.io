@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
 P = "../../" if mode == "preview" else ""
 OUT = os.path.join(HERE, "modern", "index.html") if mode == "preview" else os.path.join(ROOT, "index.html")
-V = "11"
+V = "12"
 
 d = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
 head_meta = open(os.path.join(HERE, "head-meta.html"), encoding="utf-8").read()
@@ -176,10 +176,10 @@ nav_html = "".join(f'<a href="#{a}" data-nav="{a}">{b}</a>' for a, b in nav_link
 filters = '<button class="fbtn" aria-pressed="true" data-filter="all">All</button>' + "".join(
     f'<button class="fbtn" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in CAT_LABEL.items())
 
+# modern.css is inlined into the page so the first paint needs no extra request
+CSS = open(os.path.join(ROOT, "modern.css"), encoding="utf-8").read().replace("url(assets/", "url(" + P + "assets/")
 page = f'''{head_meta}
-<link rel="preload" href="{P}assets/fonts/boska.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{P}assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{P}modern.css?v={V}">
+<style>{CSS}</style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
