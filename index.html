@@ -58,7 +58,7 @@
 
 <link rel="preload" href="assets/fonts/boska.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="modern.css?v=10">
+<link rel="stylesheet" href="modern.css?v=11">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -758,9 +758,14 @@
   </div>
 </dialog>
 
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="modern.js?v=10" defer></script>
+<script>
+/* Paint first, then load the motion scripts, so the page shows before any JavaScript work. */
+(function () {
+  var files = ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/vendor/lenis.min.js", "modern.js?v=11"];
+  function go() { files.forEach(function (u) { var e = document.createElement("script"); e.src = u; e.async = false; document.body.appendChild(e); }); }
+  function later() { requestAnimationFrame(function () { setTimeout(go, 0); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else later();
+})();
+</script>
 </body>
 </html>

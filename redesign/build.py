@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
 P = "../../" if mode == "preview" else ""
 OUT = os.path.join(HERE, "modern", "index.html") if mode == "preview" else os.path.join(ROOT, "index.html")
-V = "10"
+V = "11"
 
 d = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
 head_meta = open(os.path.join(HERE, "head-meta.html"), encoding="utf-8").read()
@@ -330,10 +330,15 @@ page = f'''{head_meta}
 <div class="toast" role="status" aria-live="polite"></div>
 {"".join(modals)}
 
-<script src="{P}assets/vendor/gsap.min.js" defer></script>
-<script src="{P}assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="{P}assets/vendor/lenis.min.js" defer></script>
-<script src="{P}modern.js?v={V}" defer></script>
+<script>
+/* Paint first, then load the motion scripts, so the page shows before any JavaScript work. */
+(function () {{
+  var files = ["{P}assets/vendor/gsap.min.js", "{P}assets/vendor/ScrollTrigger.min.js", "{P}assets/vendor/lenis.min.js", "{P}modern.js?v={V}"];
+  function go() {{ files.forEach(function (u) {{ var e = document.createElement("script"); e.src = u; e.async = false; document.body.appendChild(e); }}); }}
+  function later() {{ requestAnimationFrame(function () {{ setTimeout(go, 0); }}); }}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else later();
+}})();
+</script>
 </body>
 </html>
 '''
