@@ -1,8 +1,8 @@
-# snischayprasad.github.io
+# nischay.greenve.in
 
 Personal portfolio — Sadhanala Nischay Prasad.
 
-Live at **https://snischayprasad.github.io**
+Live at **https://nischay.greenve.in** (custom domain via the `CNAME` file; the old snischayprasad.github.io address redirects here)
 
 Static site. `index.html` is generated from the content in `redesign/data.json`
 by a small Python script, so edit the data (or the template) and rebuild rather

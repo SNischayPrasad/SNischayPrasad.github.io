@@ -72,13 +72,13 @@
      "d": "Perceptual hashes compare every “after” photo against the “before” set. A Hamming distance of five or less is treated as reused evidence and hard-rejects the closure."
     }
    ],
-   "url": "https://snischayprasad.github.io/civicpulse/",
+   "url": "https://nischay.greenve.in/civicpulse/",
    "shot": "assets/shots/civicpulse.webp",
    "alt": "CivicPulse sign-in page headed “From ‘I reported it’ to ‘We resolved it.’”, with a panel of citizen and municipal-worker demo accounts.",
    "links": [
     {
      "label": "Open CivicPulse",
-     "href": "https://snischayprasad.github.io/civicpulse/"
+     "href": "https://nischay.greenve.in/civicpulse/"
     },
     {
      "label": "Source",
@@ -164,13 +164,13 @@
      "d": "Without WebGL, or if the 3D library cannot load, it falls back to a CSS doorway and product photos, and it respects reduced-motion settings."
     }
    ],
-   "url": "https://snischayprasad.github.io/SAD-Delivery-project/",
+   "url": "https://nischay.greenve.in/SAD-Delivery-project/",
    "shot": "assets/shots/steelaccessdoors.webp",
    "alt": "The Steel Access Doors home page: the company name beside a rendered 3D steel double door, with a prompt to scroll to open it.",
    "links": [
     {
      "label": "Open the site",
-     "href": "https://snischayprasad.github.io/SAD-Delivery-project/"
+     "href": "https://nischay.greenve.in/SAD-Delivery-project/"
     },
     {
      "label": "Source",
@@ -221,13 +221,13 @@
     "162 tests in CI"
    ],
    "notes": [],
-   "url": "https://snischayprasad.github.io/upi-expense-splitter/",
+   "url": "https://nischay.greenve.in/upi-expense-splitter/",
    "shot": "assets/shots/splitupi.webp",
    "alt": "SplitUPI on its first run, headed “Your shared money, settled.” with a prompt to create a group.",
    "links": [
     {
      "label": "Open",
-     "href": "https://snischayprasad.github.io/upi-expense-splitter/"
+     "href": "https://nischay.greenve.in/upi-expense-splitter/"
     },
     {
      "label": "Source",
@@ -249,13 +249,13 @@
     "486 checks"
    ],
    "notes": [],
-   "url": "https://snischayprasad.github.io/Smart-Dustbin-Embedded-System/website/",
+   "url": "https://nischay.greenve.in/Smart-Dustbin-Embedded-System/website/",
    "shot": "assets/shots/dustbin.webp",
    "alt": "The Smart Dustbin site, headed “It opens by itself. And it tells the city when it is full.”",
    "links": [
     {
      "label": "Open",
-     "href": "https://snischayprasad.github.io/Smart-Dustbin-Embedded-System/website/"
+     "href": "https://nischay.greenve.in/Smart-Dustbin-Embedded-System/website/"
     },
     {
      "label": "Source",
@@ -319,13 +319,13 @@
      "d": "Each goal maps to KPIs with a target, a tracking tool and a review schedule, kept in a shared tracker."
     }
    ],
-   "url": "https://snischayprasad.github.io/crumb-and-co-digital-marketing-strategy/",
+   "url": "https://nischay.greenve.in/crumb-and-co-digital-marketing-strategy/",
    "shot": "assets/shots/crumbandco.webp",
    "alt": "The Crumb & Co. digital marketing strategy site for a fictional home bakery.",
    "links": [
     {
      "label": "Open the strategy",
-     "href": "https://snischayprasad.github.io/crumb-and-co-digital-marketing-strategy/"
+     "href": "https://nischay.greenve.in/crumb-and-co-digital-marketing-strategy/"
     },
     {
      "label": "Source",
@@ -335,6 +335,169 @@
   }
  ],
  "groups": [
+  {
+   "id": "fullstack",
+   "kicker": "Full-stack apps",
+   "title": "Full-stack products, built end to end.",
+   "sub": "Five complete apps with a Next.js or React front end, a typed API, PostgreSQL, background jobs and tests. Each one runs locally with an embedded database or with Docker Compose.",
+   "items": [
+    {
+     "id": null,
+     "cats": "ai",
+     "name": "Lattice",
+     "chip": "recall@10 0.795",
+     "desc": "A learning platform where students enrol, watch lessons, take quizzes and earn certificates, and every course recommendation explains why it was suggested.",
+     "notes": [
+      {
+       "t": "A recommender that shows its working",
+       "d": "Collaborative filtering, TF-IDF content similarity and popularity are blended per learner and re-ranked for variety. Each card says why it appeared and how much each signal contributed."
+      },
+      {
+       "t": "Measured, not guessed",
+       "d": "A leave-last-out test gives the hybrid a recall@10 of 0.795 against 0.553 for popularity alone. A skill-gap planner picks the fewest courses that cover a role's missing skills."
+      }
+     ],
+     "tags": [
+      "Next.js 15",
+      "NestJS",
+      "Prisma",
+      "FastAPI",
+      "scikit-learn",
+      "Meilisearch"
+     ],
+     "links": [
+      {
+       "label": "Source",
+       "href": "https://github.com/SNischayPrasad/lattice-lms"
+      }
+     ]
+    },
+    {
+     "id": null,
+     "cats": "web",
+     "name": "Hearth",
+     "chip": "Socket.IO + Redis",
+     "desc": "A community platform that combines forum threads with real-time chat: posts, nested comments and votes alongside channels, direct messages, presence and typing indicators.",
+     "notes": [
+      {
+       "t": "Real time across servers",
+       "d": "Socket.IO with a Redis adapter, so a message sent on one server reaches people connected to another. Online dots and typing indicators update live."
+      },
+      {
+       "t": "Moderation built in",
+       "d": "Every post and comment gets a toxicity score, risky ones are flagged automatically, and moderators work through a queue sorted by severity. Search runs on Meilisearch, with Postgres as a fallback."
+      }
+     ],
+     "tags": [
+      "Next.js 15",
+      "NestJS",
+      "Socket.IO",
+      "Redis",
+      "Meilisearch",
+      "BullMQ"
+     ],
+     "links": [
+      {
+       "label": "Source",
+       "href": "https://github.com/SNischayPrasad/hearth-community-platform"
+      }
+     ]
+    },
+    {
+     "id": null,
+     "cats": "web",
+     "name": "JobTrackr",
+     "chip": "Kanban + .ics",
+     "desc": "A job application tracker with a drag-and-drop pipeline from Saved to Offer, tasks and reminders, contacts, documents and funnel analytics.",
+     "notes": [
+      {
+       "t": "Reminders that reach your calendar",
+       "d": "A BullMQ delayed job fires 30 minutes before each task is due and produces an .ics invite, and open tasks can be subscribed to as a calendar feed."
+      },
+      {
+       "t": "Tailor the resume to the role",
+       "d": "Paste a job description and the role, company and skills are filled in. A match score shows which of its keywords your resume covers and which it misses."
+      }
+     ],
+     "tags": [
+      "Next.js 15",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "BullMQ",
+      "FastAPI"
+     ],
+     "links": [
+      {
+       "label": "Source",
+       "href": "https://github.com/SNischayPrasad/job-application-tracker"
+      }
+     ]
+    },
+    {
+     "id": null,
+     "cats": "web",
+     "name": "Pantry Pilot",
+     "chip": "FEFO lots",
+     "desc": "A pantry and grocery manager that tracks every pack's expiry, predicts when items will run out, and keeps one shared shopping list for the household.",
+     "notes": [
+      {
+       "t": "Stock you can trust",
+       "d": "Each purchase is its own lot, used first-expiring-first-out with unit conversion. An expiry heat map shows what to use this week, and run-out dates come from 30 days of real usage."
+      },
+      {
+       "t": "Scan, cook, shop",
+       "d": "Receipts are read by OCR, barcodes are scanned in the browser, and recipes add only the missing ingredients. The installable app queues list changes offline and syncs them later."
+      }
+     ],
+     "tags": [
+      "Next.js 15",
+      "NestJS",
+      "Prisma",
+      "FastAPI",
+      "BullMQ",
+      "PWA"
+     ],
+     "links": [
+      {
+       "label": "Source",
+       "href": "https://github.com/SNischayPrasad/Pantry-Pilot-Smart-Grocery-Manager"
+      }
+     ]
+    },
+    {
+     "id": null,
+     "cats": "web",
+     "name": "Kharcha",
+     "chip": "Multi-currency",
+     "desc": "An expense tracker for knowing where every rupee goes: import bank statements and receipts, categorise spending automatically, and track budgets and recurring bills.",
+     "notes": [
+      {
+       "t": "Imports that are safe to repeat",
+       "d": "Any bank CSV is mapped automatically with a live preview, and duplicate detection means importing the same statement twice changes nothing."
+      },
+      {
+       "t": "Budgets with a pace line",
+       "d": "Weekly or monthly budgets show live usage against an even-pace marker. Nine currencies are supported, each transaction keeping its original amount and exchange rate."
+      }
+     ],
+     "tags": [
+      "React",
+      "Tailwind",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Vitest"
+     ],
+     "links": [
+      {
+       "label": "Source",
+       "href": "https://github.com/SNischayPrasad/kharcha-expense-tracker"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "ai",
    "kicker": "AI & machine learning",
@@ -1552,19 +1715,19 @@
    "href": "#dustbin"
   }
  ],
- "marketing_text": "Digital marketing Digital marketing work. Alongside the engineering, I work through the Digital Marketing track of the Veda Technology internship: strategy, SEO, social media, email and paid campaigns, each for a set business brief. The businesses are fictional, apart from the real brands in the competitor analysis and the audit of this site. snischayprasad.github.io/crumb-and-co-digital-marketing-strategy live Crumb & Co. strategy A six-month digital marketing strategy for a fictional home bakery launching online, built with free tools only. SMART goals Personas Content pillars KPIs Starts from the business goal 150 online orders a month within six months, a quarter of them from repeat customers, before any platform is chosen. Every channel is justified Instagram, Google Business Profile and WhatsApp Business, each chosen for how the audience finds and buys. Paid ads are left out because the brief allows only free resources. Measured from day one Each goal maps to KPIs with a target, a tracking tool and a review schedule, kept in a shared tracker. Open the strategy ↗ Source Internship tasks Task Area Brief Competitor analysis Strategy Three Indian D2C skincare brands compared: Minimalist, The Derma Co and Plum. Repo Buyer persona Strategy A buyer persona for FitBowl, a meal subscription. Repo Marketing funnel Strategy A basic funnel for StudyNest, an AI study planner for college students. Repo SEO homepage copy SEO SEO-friendly homepage content for GreenNest Home. Repo Keyword research SEO Basic keyword research for PureGlow Organic Skincare. Repo Titles & meta descriptions SEO Optimised title tags, meta descriptions and target keywords for five pages. Repo Heading structure SEO A webpage’s headings redesigned into a clear H1, H2 and H3 hierarchy. Repo SEO audit SEO An on-page audit of this portfolio: 15 issues found and prioritised. Its fixes are applied to this page. Repo SERP & search intent SEO Google first-page results analysed for five keywords, each a different search intent. Repo Blog content plan SEO A keyword-led blog plan for BrewNest Coffee. Repo Google Business Profile Local SEO An optimisation plan for a local business listing. Repo Instagram calendar Social A 30-day content calendar for The Quiet Cup, a café. Repo Social media posts Social Five post designs for Brew Haven Café. Repo Hashtag strategy Social Researched hashtag categories for Horizon Digital. Repo Captions with CTAs Social Ten captions, each mapped to an objective, an audience and a call to action. Repo Email campaign Email A three-email launch campaign for StudyNest. Repo Email newsletter Email A mobile-friendly newsletter for Stack Notes, built in HTML. Repo Landing page plan Conversion A conversion-focused landing page for Ledgerly, a concept GST invoicing app. Repo Lead generation Conversion A free three-day gym trial campaign, with a lead tracker. Repo Meta Ads plan Paid A basic Meta Ads campaign for FitNest Studio, with three ad creatives. Repo",
+ "marketing_text": "Digital marketing Digital marketing work. Alongside the engineering, I work through the Digital Marketing track of the Veda Technology internship: strategy, SEO, social media, email and paid campaigns, each for a set business brief. The businesses are fictional, apart from the real brands in the competitor analysis and the audit of this site. nischay.greenve.in/crumb-and-co-digital-marketing-strategy live Crumb & Co. strategy A six-month digital marketing strategy for a fictional home bakery launching online, built with free tools only. SMART goals Personas Content pillars KPIs Starts from the business goal 150 online orders a month within six months, a quarter of them from repeat customers, before any platform is chosen. Every channel is justified Instagram, Google Business Profile and WhatsApp Business, each chosen for how the audience finds and buys. Paid ads are left out because the brief allows only free resources. Measured from day one Each goal maps to KPIs with a target, a tracking tool and a review schedule, kept in a shared tracker. Open the strategy ↗ Source Internship tasks Task Area Brief Competitor analysis Strategy Three Indian D2C skincare brands compared: Minimalist, The Derma Co and Plum. Repo Buyer persona Strategy A buyer persona for FitBowl, a meal subscription. Repo Marketing funnel Strategy A basic funnel for StudyNest, an AI study planner for college students. Repo SEO homepage copy SEO SEO-friendly homepage content for GreenNest Home. Repo Keyword research SEO Basic keyword research for PureGlow Organic Skincare. Repo Titles & meta descriptions SEO Optimised title tags, meta descriptions and target keywords for five pages. Repo Heading structure SEO A webpage’s headings redesigned into a clear H1, H2 and H3 hierarchy. Repo SEO audit SEO An on-page audit of this portfolio: 15 issues found and prioritised. Its fixes are applied to this page. Repo SERP & search intent SEO Google first-page results analysed for five keywords, each a different search intent. Repo Blog content plan SEO A keyword-led blog plan for BrewNest Coffee. Repo Google Business Profile Local SEO An optimisation plan for a local business listing. Repo Instagram calendar Social A 30-day content calendar for The Quiet Cup, a café. Repo Social media posts Social Five post designs for Brew Haven Café. Repo Hashtag strategy Social Researched hashtag categories for Horizon Digital. Repo Captions with CTAs Social Ten captions, each mapped to an objective, an audience and a call to action. Repo Email campaign Email A three-email launch campaign for StudyNest. Repo Email newsletter Email A mobile-friendly newsletter for Stack Notes, built in HTML. Repo Landing page plan Conversion A conversion-focused landing page for Ledgerly, a concept GST invoicing app. Repo Lead generation Conversion A free three-day gym trial campaign, with a lead tracker. Repo Meta Ads plan Paid A basic Meta Ads campaign for FitNest Studio, with three ad creatives. Repo",
  "marketing_links": [
   {
-   "label": "snischayprasad.github.io/crumb-and-co-digital-marketing-strategy",
-   "href": "https://snischayprasad.github.io/crumb-and-co-digital-marketing-strategy/"
+   "label": "nischay.greenve.in/crumb-and-co-digital-marketing-strategy",
+   "href": "https://nischay.greenve.in/crumb-and-co-digital-marketing-strategy/"
   },
   {
    "label": "",
-   "href": "https://snischayprasad.github.io/crumb-and-co-digital-marketing-strategy/"
+   "href": "https://nischay.greenve.in/crumb-and-co-digital-marketing-strategy/"
   },
   {
    "label": "Open the strategy ↗",
-   "href": "https://snischayprasad.github.io/crumb-and-co-digital-marketing-strategy/"
+   "href": "https://nischay.greenve.in/crumb-and-co-digital-marketing-strategy/"
   },
   {
    "label": "Source",
@@ -2000,5 +2163,5 @@
    "href": null
   }
  ],
- "repos": 99
+ "repos": 104
 }

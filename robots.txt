@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://snischayprasad.github.io/sitemap.xml
+Sitemap: https://nischay.greenve.in/sitemap.xml

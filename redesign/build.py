@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
 P = "../../" if mode == "preview" else ""
 OUT = os.path.join(HERE, "modern", "index.html") if mode == "preview" else os.path.join(ROOT, "index.html")
-V = "12"
+V = "13"
 
 d = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
 head_meta = open(os.path.join(HERE, "head-meta.html"), encoding="utf-8").read()
@@ -103,7 +103,7 @@ tabs, panels = [], []
 groups = d["groups"] + [{"id": "earlier", "kicker": "Earlier", "title": "Earlier projects", "sub": "", "items": None}]
 for gi, g in enumerate(groups):
     sel = "true" if gi == 0 else "false"
-    label = {"ai": "AI & ML", "data": "Data", "automation": "Automation", "security": "Security", "cloud": "Cloud", "hardware": "Hardware", "earlier": "Earlier"}[g["id"]]
+    label = {"fullstack": "Full-stack", "ai": "AI & ML", "data": "Data", "automation": "Automation", "security": "Security", "cloud": "Cloud", "hardware": "Hardware", "earlier": "Earlier"}[g["id"]]
     count = len(g["items"]) if g["items"] else len(d["earlier"])
     tabs.append(f'<button class="tab" role="tab" id="tab-{g["id"]}" aria-controls="panel-{g["id"]}" aria-selected="{sel}" tabindex="{0 if gi == 0 else -1}">{label}<span class="tab-n">{count}</span></button>')
     if g["items"]:
@@ -245,7 +245,7 @@ page = f'''{head_meta}
 <section class="sec" id="more">
   <div class="sec-head">
     <p class="kicker hand" data-reveal>more things I built</p>
-    <h2 class="h2" data-reveal>Machine learning, data, automation, security, cloud <mark class="hl">and hardware.</mark></h2>
+    <h2 class="h2" data-reveal>Full-stack apps, machine learning, data, automation, security, cloud <mark class="hl">and hardware.</mark></h2>
   </div>
   <div class="tabs" role="tablist" aria-label="Project categories" data-reveal>{"".join(tabs)}<span class="tab-pill" aria-hidden="true"></span></div>
   <div class="panels">{"".join(panels)}</div>
